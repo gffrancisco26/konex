@@ -122,6 +122,7 @@ impl Drop for SimpleCallOnReturn {
 }
 
 pub fn global_init() -> bool {
+    hbb_common::config::init_server_defaults();
     #[cfg(target_os = "linux")]
     {
         if !crate::platform::linux::is_x11() {
